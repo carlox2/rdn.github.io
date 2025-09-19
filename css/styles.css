@@ -1,0 +1,406 @@
+/* Fila horizontal para logo y título */
+.logo-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+/* Estilo para ticker fluido y personalizado */
+.stock-ticker {
+    background: #111;
+    color: #fff;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.05em;
+    padding: 8px 0 8px 16px;
+    border-bottom: 2px solid #222;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 12px;
+}
+.ticker-track {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker-move 60s linear infinite;
+    width: max-content;
+    transform: translateX(0);
+}
+.stock-ticker .stock {
+    margin-right: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #fff;
+}
+.arrow.up {
+    color: #4caf50 !important;
+    font-weight: bold;
+}
+.arrow.down {
+    color: #e53935 !important;
+    font-weight: bold;
+}
+.stock-ticker .separator {
+    color: #fff;
+    margin: 0 8px;
+}
+/* Tipografía personalizada para titulares y header */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500&display=swap');
+
+.main-title {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 2.6em;
+    letter-spacing: 2px;
+    color: #B80000;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.headline-title {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.6em;
+    color: #222;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 12px 0 0 0;
+}
+.logo-space {
+    width: 56px;
+    height: 56px;
+    background: #fff;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+}
+/* Stock ticker debajo del menú */
+.stock-ticker {
+    background: #111;
+    color: #fff;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.05em;
+    padding: 8px 0 8px 16px;
+    border-bottom: 2px solid #222;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 12px;
+    min-width: 100vw;
+}
+.ticker-track {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker-move 60s linear infinite;
+    width: max-content;
+    transform: translateX(0);
+}
+@keyframes ticker-move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.stock-ticker .stock {
+    margin-right: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #fff;
+}
+.stock-ticker .arrow.up {
+    color: #4caf50;
+    font-weight: bold;
+}
+.stock-ticker .arrow.down {
+    color: #e53935;
+    font-weight: bold;
+}
+.stock-ticker .separator {
+    color: #fff;
+    margin: 0 8px;
+}
+/* Imagen principal de la primera noticia */
+img[alt="Imagen noticia principal"] {
+    border: 1px solid #ccc;
+    border-radius: 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    background: #fff;
+    padding: 6px;
+}
+/* Estilo y animación para el área expandida de la noticia */
+.noticia-completa {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(.4,0,.2,1), opacity 0.4s;
+    margin-bottom: 0;
+    margin-top: 0;
+    padding-bottom: 0;
+    line-height: 1;
+}
+.noticia-completa.expanded {
+    max-height: 2000px;
+    opacity: 1;
+    transition: max-height 0.5s cubic-bezier(.4,0,.2,1), opacity 0.4s;
+}
+/* Footer de cada noticia */
+.noticia-footer {
+    margin-top: 12px;
+    text-align: right;
+    font-size: 1em;
+    color: #222;
+    line-height: 1.5;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+}
+.noticia-footer hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin-bottom: 0px;
+}
+/* Espacio de publicidad en la sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #f5f5f5 !important;
+}
+.sidebar-ad {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    background: #f8f8f8;
+    border-radius: 8px;
+    margin-top: 20px;
+    padding: 10px;
+    min-height: 120px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.sidebar-ad span {
+    font-size: 0.95em;
+    color: #B80000;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+/* Responsive Design */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        padding: 0 10px;
+    }
+    .sidebar {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 1.5em;
+    }
+    .main-menu ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 0 10px;
+    }
+    .main-menu ul li {
+        width: 100%;
+    }
+    .main-menu ul li a {
+        padding: 10px 0;
+        font-size: 1em;
+    }
+    .main-content, .sidebar {
+        padding: 10px;
+    }
+    .news-article h2 {
+        font-size: 1.2em;
+    }
+    .news-article img {
+        margin-bottom: 6px;
+    }
+}
+/* Barra de menú principal */
+.main-menu {
+    background: linear-gradient(90deg, #B80000 0%, #FF3C3C 100%);
+    border-bottom: 2px solid #7A0000;
+    box-shadow: 0 2px 8px rgba(184,0,0,0.10);
+    font-size: 1em;
+    border-radius: 0 0 18px 18px;
+    margin-bottom: 18px;
+}
+.main-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.main-menu ul li {
+    position: relative;
+}
+.main-menu ul li a {
+    display: block;
+    padding: 14px 0;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+.main-menu ul li a:hover {
+    color: #ffd6d6;
+}
+.main-menu .has-dropdown:hover .dropdown,
+.main-menu .has-dropdown:focus-within .dropdown {
+    display: block;
+}
+.main-menu .dropdown {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background: #f5f5f5;
+    min-width: 160px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+    z-index: 10;
+}
+.main-menu .dropdown li {
+    width: 100%;
+}
+.main-menu .dropdown li a {
+    padding: 10px 20px;
+    color: #222;
+    font-weight: 400;
+}
+.main-menu .dropdown li a:hover {
+    background: #f4f4f4;
+    color: #B80000;
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f5f5f7; /* Gris claro moderno */
+    color: #222;
+}
+.header {
+    background-color: #fff;
+    padding: 8px 20px 20px 20px;
+    border-bottom: 3px solid #B80000;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(184,0,0,0.10);
+}
+.header h1 {
+    margin: 0;
+    color: #B80000;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 6px #f3cfcf;
+}
+.container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    min-height: 70vh;
+}
+.main-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(184,0,0,0.10);
+    color: #222;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.sidebar {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(184,0,0,0.10);
+    color: #222;
+}
+.news-article {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    transition: none;
+    position: static;
+}
+.news-article:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.news-article h2 {
+    color: #B80000;
+    font-size: 1.8em;
+    margin-top: 0;
+}
+.news-article p {
+    line-height: 1.6;
+}
+.news-article img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+.sidebar ul {
+    display: block;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px 0;
+}
+.sidebar ul li {
+    margin-bottom: 0;
+}
+.sidebar ul li a {
+    text-decoration: none;
+    color: #B80000;
+    font-weight: bold;
+    transition: color 0.2s;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    display: block;
+}
+.sidebar ul li a:hover {
+    text-decoration: underline;
+    color: #7A0000;
+}
+.footer {
+    padding: 20px;
+    margin-top: 30px;
+    box-shadow: 0 -2px 8px rgba(184,0,0,0.10);
+    clear: both;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+/* Layout fix for footer overlap */
+@media (min-width: 900px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+    .container {
+        flex: 1;
+    }
+}
