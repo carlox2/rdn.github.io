@@ -1,3 +1,73 @@
+@media (max-width: 900px) {
+    .main-content {
+        padding: 0;
+    }
+    .news-article {
+        border-radius: 0;
+        margin: 0 0 20px 0;
+        padding: 16px 8px 20px 8px;
+        box-shadow: none;
+        background: none;
+        width: 100vw;
+        max-width: 100vw;
+    }
+}
+@media (max-width: 900px) {
+    .sidebar {
+        display: none !important;
+    }
+}
+/* Menú hamburguesa para móvil */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: #fff;
+    cursor: pointer;
+    margin: 0 16px 0 0;
+    z-index: 100;
+}
+.menu-icon {
+    font-size: 2em;
+}
+.menu-links {
+    display: block;
+}
+@media (max-width: 900px) {
+    .main-menu ul,
+    .main-menu .menu-links {
+        display: none;
+    }
+    .main-menu .menu-links.active {
+        display: block;
+        position: absolute;
+        top: 56px;
+        left: 0;
+        width: 100vw;
+        background: #B80000;
+        box-shadow: 0 2px 8px rgba(184,0,0,0.10);
+        border-radius: 0 0 18px 18px;
+        z-index: 99;
+    }
+    .main-menu .menu-links ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+    }
+    .main-menu .menu-links ul li {
+        margin: 0;
+        border-bottom: 1px solid #7A0000;
+    }
+    .main-menu .menu-links ul li a {
+        padding: 16px;
+        color: #fff;
+        font-size: 1.1em;
+    }
+    .main-menu .menu-toggle {
+        display: block;
+    }
+}
 /* Fila horizontal para logo y título */
 .logo-title-row {
     display: flex;

@@ -82,6 +82,25 @@ document.addEventListener('DOMContentLoaded', function() {
 		}
 	});
 });
+// Menú hamburguesa para móvil
+const menuToggle = document.querySelector('.menu-toggle');
+const menuLinks = document.querySelector('.menu-links');
+if (menuToggle && menuLinks) {
+    menuToggle.addEventListener('click', function() {
+        menuLinks.classList.toggle('active');
+    });
+    // Cerrar menú al hacer clic fuera del menú o en un enlace
+    document.addEventListener('click', function(e) {
+        if (!menuLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+            menuLinks.classList.remove('active');
+        }
+    });
+    menuLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            menuLinks.classList.remove('active');
+        });
+    });
+}
 // Puedes agregar aquí tu código JavaScript personalizado para la página
 // Por ejemplo, mostrar un mensaje en la consola:
 console.log('Red De Noticias cargado correctamente');
