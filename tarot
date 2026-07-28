@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarot Rider-Waite — Combinaciones</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #1a1a20;
+      --surface-raised: #22222a;
+      --border: #2a2a35;
+      --text-primary: #e8e6e3;
+      --text-secondary: #a09e9a;
+      --text-tertiary: #6e6c68;
+      --accent: #c75b12;
+      --accent-soft: rgba(199, 91, 18, 0.12);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 14px;
+      color: var(--text-tertiary);
+    }
+
+    /* Panel de cada carta */
+    .card-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card-panel h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-panel h3 .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .card-panel h3 .dot.c2 { background: #1e5f8e; }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .filter-row:last-child { margin-bottom: 0; }
+    .filter-row label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      min-width: 70px;
+      font-weight: 500;
+    }
+    .filter-row select {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-raised);
+      color: var(--text-primary);
+      font-size: 14px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .filter-row select:focus {
+      border-color: var(--accent);
+    }
+    .filter-row select option {
+      background: var(--surface-raised);
+      color: var(--text-primary);
+    }
+
+    /* Display de combinación */
+    .combo-display {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 32px;
+      margin: 28px 0;
+      flex-wrap: wrap;
+    }
+    .combo-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .combo-card img {
+      width: 180px;
+      height: 310px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+    .combo-card img:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+    .combo-card-name {
+      font-size: 15px;
+      font-weight: 500;
+      text-align: center;
+      color: var(--text-primary);
+    }
+    .combo-card-meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* Interpretación */
+    .interpretation-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-top: 8px;
+    }
+    .interpretation-box h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .interpretation-box h4::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .interpretation-box p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+    .interpretation-box .placeholder {
+      font-style: italic;
+      color: var(--text-tertiary);
+    }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+      .combo-card img {
+        width: 140px;
+        height: 240px;
+      }
+      .combo-display {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tarot Rider-Waite</h1>
+      <p>Selecciona dos cartas para ver su interpretación combinada</p>
+    </header>
+
+    <!-- ========== CARTA 1 ========== -->
+    <div class="card-panel">
+      <h3><span class="dot"></span> Carta 1</h3>
+      <div class="filter-row">
+        <label>Tipo</label>
+        <select id="c1-tipo" onchange="onFilterChange(1)">
+          <option value="mayor">Arcanos Mayores</option>
+          <option value="menor" selected>Arcanos Menores</option>
+        </select>
+      </div>
+      <div class="filter-row" id="c1-palo-row">
+        <label>Palo</label>
+        <select id="c1-palo" onchange="onFilterChange(1)">
+          <option value="oros">Oros</option>
+          <option value="copas">Copas</option>
+          <option value="espadas">Espadas</option>
+          <option value="bastos" selected>Bastos</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <label>Carta</label>
+        <select id="c1-carta" onchange="updateCombo()"></select>
+      </div>
+    </div>
+
+    <!-- ========== CARTA 2 ========== -->
+    <div class="card-panel">
+      <h3><span class="dot c2"></span> Carta 2</h3>
+      <div class="filter-row">
+        <label>Tipo</label>
+        <select id="c2-tipo" onchange="onFilterChange(2)">
+          <option value="mayor">Arcanos Mayores</option>
+          <option value="menor" selected>Arcanos Menores</option>
+        </select>
+      </div>
+      <div class="filter-row" id="c2-palo-row">
+        <label>Palo</label>
+        <select id="c2-palo" onchange="onFilterChange(2)">
+          <option value="oros">Oros</option>
+          <option value="copas" selected>Copas</option>
+          <option value="espadas">Espadas</option>
+          <option value="bastos">Bastos</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <label>Carta</label>
+        <select id="c2-carta" onchange="updateCombo()"></select>
+      </div>
+    </div>
+
+    <!-- ========== VISUALIZACIÓN ========== -->
+    <div class="combo-display" id="combo-display"></div>
+
+    <!-- ========== INTERPRETACIÓN ========== -->
+    <div class="interpretation-box" id="interpretation-box">
+      <h4>Interpretación combinada</h4>
+      <p class="placeholder" id="interp-text">Selecciona dos cartas para ver su significado combinado.</p>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // 1. BASE DE DATOS DE CARTAS (imágenes desde Wikimedia Commons)
+    // ============================================================
+    const BASE = "https://commons.wikimedia.org/wiki/Special:FilePath/";
+
+    // --- Arcanos Mayores ---
+    const arcanosMayores = [
+      { id:"m00", nombre:"El Loco", img:"RWS_Tarot_00_Fool.jpg" },
+      { id:"m01", nombre:"El Mago", img:"RWS_Tarot_01_Magician.jpg" },
+      { id:"m02", nombre:"La Sacerdotisa", img:"RWS_Tarot_02_High_Priestess.jpg" },
+      { id:"m03", nombre:"La Emperatriz", img:"RWS_Tarot_03_Empress.jpg" },
+      { id:"m04", nombre:"El Emperador", img:"RWS_Tarot_04_Emperor.jpg" },
+      { id:"m05", nombre:"El Sumo Sacerdote", img:"RWS_Tarot_05_Hierophant.jpg" },
+      { id:"m06", nombre:"Los Enamorados", img:"RWS_Tarot_06_Lovers.jpg" },
+      { id:"m07", nombre:"El Carro", img:"RWS_Tarot_07_Chariot.jpg" },
+      { id:"m08", nombre:"La Fuerza", img:"RWS_Tarot_08_Strength.jpg" },
+      { id:"m09", nombre:"El Ermitaño", img:"RWS_Tarot_09_Hermit.jpg" },
+      { id:"m10", nombre:"La Rueda de la Fortuna", img:"RWS_Tarot_10_Wheel_of_Fortune.jpg" },
+      { id:"m11", nombre:"La Justicia", img:"RWS_Tarot_11_Justice.jpg" },
+      { id:"m12", nombre:"El Colgado", img:"RWS_Tarot_12_Hanged_Man.jpg" },
+      { id:"m13", nombre:"La Muerte", img:"RWS_Tarot_13_Death.jpg" },
+      { id:"m14", nombre:"La Templanza", img:"RWS_Tarot_14_Temperance.jpg" },
+      { id:"m15", nombre:"El Diablo", img:"RWS_Tarot_15_Devil.jpg" },
+      { id:"m16", nombre:"La Torre", img:"RWS_Tarot_16_Tower.jpg" },
+      { id:"m17", nombre:"La Estrella", img:"RWS_Tarot_17_Star.jpg" },
+      { id:"m18", nombre:"La Luna", img:"RWS_Tarot_18_Moon.jpg" },
+      { id:"m19", nombre:"El Sol", img:"RWS_Tarot_19_Sun.jpg" },
+      { id:"m20", nombre:"El Juicio", img:"RWS_Tarot_20_Judgement.jpg" },
+      { id:"m21", nombre:"El Mundo", img:"RWS_Tarot_21_World.jpg" }
+    ].map(c => ({ ...c, tipo: "mayor", img: BASE + c.img }));
+
+    // --- Arcanos Menores ---
+    const nombresMenores = ["As","2","3","4","5","6","7","8","9","10","Paje","Caballero","Reina","Rey"];
+    const prefijos = { oros:"Pentacles", copas:"Cups", espadas:"Swords", bastos:"Wands" };
+
+    function crearMenores(palo, prefijo) {
+      return nombresMenores.map((n, i) => {
+        const num = String(i+1).padStart(2,"0");
+        return {
+          id: `${palo}_${i+1}`,
+          nombre: `${n} de ${palo.charAt(0).toUpperCase() + palo.slice(1)}`,
+          img: BASE + prefijo + num + ".jpg",
+          tipo: "menor",
+          palo: palo
+        };
+      });
+    }
+
+    const oros    = crearMenores("oros",    "Pentacles");
+    const copas   = crearMenores("copas",   "Cups");
+    const espadas = crearMenores("espadas", "Swords");
+    const bastos  = crearMenores("bastos",  "Wands");
+
+    const todas = [...arcanosMayores, ...oros, ...copas, ...espadas, ...bastos];
+
+    // Mapa para búsqueda rápida
+    const cartaPorId = {};
+    todas.forEach(c => cartaPorId[c.id] = c);
+
+    // ============================================================
+    // 2. INTERPRETACIONES COMBINADAS — EDITAR AQUÍ
+    // ============================================================
+    // Formato de clave: "id1|id2" (sin importar el orden)
+    // Ejemplo: "m01|bastos_1" significa "El Mago + As de Bastos"
+    // Si no existe una clave específica, se muestra un texto genérico.
+    //
+    // Para agregar una interpretación, añade una línea como:
+    // "m01|bastos_1": "El Mago y el As de Bastos juntos significan...",
+    //
+    const interpretaciones = {
+      // Ejemplos (puedes borrarlos o modificarlos):
+      "m00|m00": "Es una carta de despreocupación. De dejarse llevar, de regirse por el corazón, de arriesgarse y de entusiasmo.",
+      "m00|m01": "Inspiración que viene del corazón. Encontramos la solución. Autoanálisis. El/la Consultante se interroga a sí mismo/a. Indica valentía para ganar el corazón de alguien.",
+      "m00|m02": "Es sabio no dejarse llevar. Persona que ayuda a otra a centrarse. La mujer pone <i>el sentido común y la profundidad</i> en la relación.",
+      "m00|m03": "Hombre joven y atrevido, va a la conquista de una bella mujer. Nos indica que estamos detrás de la búsqueda del placer y el amor, pero quizás no somos conscientes de otros aspectos más importantes de nuestra vida. Correr riesgos es recompensado.",
+      "m00|m04": "Dejamos de sentir con el corazón y ahora pensamos con la razón. Un miembro de la pareja contiene al otro y lo hace más sereno.",
+      "m00|m05": "Tomar el control de la situación. Dejar de estar desbordado/a y hallar la moderación. Dejar de arriesgarse y pensar muy bien las cosas. Lanzarse a una empresa bien aconsejado/a.",
+      "m00|m06": "La persona va a tomar una decisión rápidamente. Indica que hay que correr riesgos en el amor.",
+      "m00|m07": "Noticia importante. Relación sexual pasional, pero templada por el amor. Rectificar nuestro comportamiento con la persona amada.",
+      "m00|m08": "Lujuria sexual. Arriesgarse y luchar por un amor casi imposible. Energías desaprovechadas. Autocontrol de vicios y pasiones.",
+      "m00|m09": "Desconfiar de alguien muy activo y despreocupado. Hay que reservarse para otro momento y no actuar.",
+      "m00|m10": "El cambio que deseas solo se dará si te dejas llevar por tu corazón. Indica que nuestro valor al arriesgarse, trae un cambio. Cambio inesperado.",
+      "m00|m11": "Tu intuición o corazonadas son correctas y lo verás. Hay que arriesgarse para conseguir lo que por derecho nos pertenece. Bobo/a respecto de la justicia. Situación legal extravagante. Vago, respecto de la ley.",
+      "m00|m12": "Te has dejado llevar por tus emociones, y has vuelto a fallar. Decisión precipitada. Cabezonería. Acciones incorrectas. Amor mal aplicado. Amor imprudente. Paso imprudente.",
+      "m00|m13": "Para y piensa: de seguir así, te espera un cambio duro. Va a romper, seguramente. La imprudencia puede constar un alto precio. Malos pensamientos. Ideas suicidas.",
+      "m00|m14": "Sucederá lo que deseas, pero no de inmediato. Hay que dejar pasar algo de tiempo. Indica que el/la niño/a interior ha madurado y que 'el/la loco/a' ha aprendido a ser más prudente y observador/a.",
+      "m00|m15": "Persona atrevida y maliciosa. Bocazas. Un miembro de la pareja hace sufrir a otro. La persona que amamos no es muy conveniente o tiene un problema grave.",
+      "m00|m16": "A pesar de tu optimismo, te llevas un chasco. Su inconsciencia podría costarle muy cara. Presagio de ruptura por egoísmo o inconsciencia.",
+      "m00|m17": "Un gran riesgo se ve coronado por la conquista de un amor. Persona amada que trae paz y orden a nuestra vida. Te invita a que te arriesgues. Un riesgo que nos da el éxito. La inspiración se libera y se abren nuevos horizontes.",
+      "m00|m18": "Situación peligrosa y poco segura. La persona piensa en tí, pero con tristeza o celos. Locura auténtica. Marido irresponsable. Ofuscación y amor por alguien que no lo merece.",
+      "m00|m19": "Emociones positivas. Inocencia y felicidad. Indica que un paso atrevido consigue lo que tanto deseamos.",
+      "m00|m20": "Reencuentro. Indica que debemos entregar o darlo todo para probar a la persona que la amamos, o para ayudarla. La prudencia está bien; pero es necesario expresar lo que se lleva dentro. Iluminación divina. Inquietudes resueltas por la luz divina.",
+      "m00|m21": "Si te dejas llevar por tu corazón, todo se solucionará. Valentía premiada por el éxito. Felicidad radiante. Buscador de placeres. Arriesgar para triunfar.",
+      "m01|m00": "Es una carta de despreocupación. De dejarse llevar, de regirse por el corazón, de arriesgarse y de entusiasmo.",
+      "m01|m01": "Es una carta de inicios, de alguien que entra en tu vida. De una persona que tiene habilidades para hacer lo que sale en la carta siguiente (su combinación inmediata), y de saber cómo solucionar las cosas, de encontrar la manera.",
+      "m01|m02": "Habilidad para actuar con seguridad, paciencia y sabiduría. Si estás esperando que alguien venga a tu lado, nos dice que sí vendrá: será pronto y con la ayuda de una mujer hábil y bondadosa. Una mujer sabia encuentra un compañero práctico y sensible que la complementa (o viceversa). Es necesario concentrarse y esperar. Tienes que ser paciente aún. Tienes que esperar a actuar en esta situación.",
+      "m01|m03": "Hombre divertido y sensual. Una buena relación. Tienes todas las garantías para triunfar. Indica amor, nuevas relaciones, empresas que florecen, trabajos que darán muchos beneficios económicos.",
+      "m01|m04": "Habilidades que nos traen estabilidad. Indica que alguien tiene intenciones serias sobre tí. Nuestra habilidad es recompensada por un superior. Un excelente estado de salud y tranquilidad mental. Tienes que diseñar un plan para poder conseguir lo que deseas, pero tienes todo el potencial del mundo: Poder, capacidad de mando. Situación privilegiada. Todo aquello que emprendas, te dará rápidos beneficios. Conseguirás aquello que inicies.",
+      "m01|m05": "Hombre joven y maduro a la vez. Alguien enamorado/a y sensible. Esperar acontecimientos y no forzarlos. Trabajos en lugares públicos como colegios, universidades, institutos o administración en general. Trabajo en empresa u organización. Una persona te ayudará a conseguir tus objetivos. Una persona te regala un espléndido don.",
+      "m01|m06": "Inicio de relación. El amor te sonríe. Posibilita el cambio de trabajo, siempre que así lo desees. Conquistar o ser conquistado/a; o elegir de forma acertada. Conquistar a alguien a fuerza de encanto. Encontrar la solución. Solucionar las cosas.",
+      "m01|bastos_1": "El Mago y el As de Bastos forman una combinación explosiva de voluntad creativa. Todo lo que imagines puede materializarse con acción decidida.",
+      "m06|copas_2": "Los Enamorados con el 2 de Copas hablan de una unión profunda y auténtica. Relaciones basadas en la elección consciente y la reciprocidad emocional.",
+      "m13|espadas_10": "La Muerte con el 10 de Espadas marca un final definitivo y doloroso, pero necesario. De la ruina total emerge la posibilidad de renacimiento.",
+      "m17|oros_9": "La Estrella con el 9 de Oros es una señal de esperanza materializada. La abundancia llega cuando confías en el flujo natural de la vida.",
+      "bastos_1|copas_1": "El As de Bastos y el As de Copas unen pasión y emoción pura. Un nuevo amor o proyecto creativo que enciende el corazón y el espíritu.",
+      "bastos_7|espadas_5": "El 7 de Bastos y el 5 de Espadas sugieren defender tu posición ante ataques sutiles. La astucia mental se une a la resistencia física.",
+    };
+
+    // Función auxiliar para buscar interpretación (sin importar orden)
+    function buscarInterpretacion(id1, id2) {
+      const key1 = id1 + "|" + id2;
+      const key2 = id2 + "|" + id1;
+      if (interpretaciones[key1]) return interpretaciones[key1];
+      if (interpretaciones[key2]) return interpretaciones[key2];
+      return null;
+    }
+
+    // ============================================================
+    // 3. LÓGICA DE FILTROS
+    // ============================================================
+    function onFilterChange(cartaNum) {
+      const tipo = document.getElementById(`c${cartaNum}-tipo`).value;
+      const paloRow = document.getElementById(`c${cartaNum}-palo-row`);
+      paloRow.style.display = (tipo === "mayor") ? "none" : "flex";
+      populateCartaSelect(cartaNum);
+      updateCombo();
+    }
+
+    function populateCartaSelect(cartaNum) {
+      const tipo = document.getElementById(`c${cartaNum}-tipo`).value;
+      const palo = document.getElementById(`c${cartaNum}-palo`).value;
+      const select = document.getElementById(`c${cartaNum}-carta`);
+
+      let opciones = [];
+      if (tipo === "mayor") {
+        opciones = arcanosMayores;
+      } else {
+        const mapa = { oros, copas, espadas, bastos };
+        opciones = mapa[palo] || [];
+      }
+
+      select.innerHTML = opciones.map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
+    }
+
+    // ============================================================
+    // 4. ACTUALIZAR COMBINACIÓN
+    // ============================================================
+    function updateCombo() {
+      const id1 = document.getElementById("c1-carta").value;
+      const id2 = document.getElementById("c2-carta").value;
+      const c1 = cartaPorId[id1];
+      const c2 = cartaPorId[id2];
+      if (!c1 || !c2) return;
+
+      // Mostrar cartas
+      document.getElementById("combo-display").innerHTML = `
+        <div class="combo-card">
+          <img src="${c1.img}" alt="${c1.nombre}" loading="lazy">
+          <span class="combo-card-name">${c1.nombre}</span>
+          <span class="combo-card-meta">${c1.tipo === "mayor" ? "Arcano Mayor" : "Arcano Menor"}</span>
+        </div>
+        <div class="combo-card">
+          <img src="${c2.img}" alt="${c2.nombre}" loading="lazy">
+          <span class="combo-card-name">${c2.nombre}</span>
+          <span class="combo-card-meta">${c2.tipo === "mayor" ? "Arcano Mayor" : "Arcano Menor"}</span>
+        </div>
+      `;
+
+      // Mostrar interpretación
+      const interp = buscarInterpretacion(id1, id2);
+      const interpEl = document.getElementById("interp-text");
+      if (interp) {
+        interpEl.innerHTML = `<strong>${c1.nombre} + ${c2.nombre}:</strong> ${interp}`;
+        interpEl.classList.remove("placeholder");
+      } else {
+        interpEl.innerHTML = `<strong>${c1.nombre} + ${c2.nombre}:</strong> <span class="placeholder">Aún no hay una interpretación específica para esta combinación. Edita el objeto <code>interpretaciones</code> en el código para agregarla.</span>`;
+        interpEl.classList.add("placeholder");
+      }
+    }
+
+    // ============================================================
+    // 5. INICIALIZAR
+    // ============================================================
+    onFilterChange(1);
+    onFilterChange(2);
+    updateCombo();
+  </script>
+</body>
+</html>
