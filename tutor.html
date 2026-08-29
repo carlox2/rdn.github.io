@@ -58,7 +58,7 @@
       <h2>Configuración</h2>
       <div>
         <label style="font-size:0.8rem; color:#9ca3af;">Tu Gemini API Key:</label>
-        <input type="password" id="apiKeyInput" placeholder="Pega tu clave (empieza con AQ o AIza)">
+        <input type="password" id="apiKeyInput" placeholder="Pega tu clave (empieza con AIza...)">
       </div>
       <div>
         <label style="font-size:0.8rem; color:#9ca3af;">Instrucciones del Tutor GEM:</label>
@@ -72,6 +72,7 @@
     let mediaRecorder;
     let audioChunks = [];
     let isRecording = false;
+    let mimeType = 'audio/webm';
 
     // Cargar ajustes guardados
     window.onload = () => {
@@ -117,7 +118,19 @@
 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mediaRecorder = new MediaRecorder(stream);
+        
+        // Detectar el formato de audio que soporte el navegador
+        if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
+          mimeType = 'audio/webm;codecs=opus';
+        } else if (MediaRecorder.isTypeSupported('audio/webm')) {
+          mimeType = 'audio/webm';
+        } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
+          mimeType = 'audio/mp4';
+        } else {
+          mimeType = '';
+        }
+
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
         audioChunks = [];
 
         mediaRecorder.ondataavailable = (event) => {
@@ -142,7 +155,7 @@
       setStatus('⏳ Procesando audio...');
 
       mediaRecorder.onstop = async () => {
-        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+        const audioBlob = new Blob(audioChunks, { type: mimeType || 'audio/webm' });
         
         // Detener micrófono
         mediaRecorder.stream.getTracks().forEach(track => track.stop());
@@ -163,6 +176,7 @@
       reader.readAsDataURL(blob);
       reader.onloadend = async () => {
         const base64Audio = reader.result.split(',')[1];
+        const rawMimeType = blob.type.split(';')[0] || 'audio/webm';
 
         const payload = {
           system_instruction: {
@@ -170,7 +184,7 @@
           },
           contents: [{
             parts: [
-              { inline_data: { mime_type: "audio/webm", data: base64Audio } },
+              { inline_data: { mime_type: rawMimeType, data: base64Audio } },
               { text: "Escucha este audio y responde a lo que pregunto." }
             ]
           }]
@@ -178,7 +192,9 @@
 
         try {
           setStatus('🧠 Tutor pensando...');
-          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+          
+          // Usamos el modelo gemini-2.0-flash que tiene soporte nativo total de audio
+          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
